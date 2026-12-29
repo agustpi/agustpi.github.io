@@ -136,10 +136,10 @@
     .hero-banner {
       background-color: var(--navy);
       background-image:
-        radial-gradient(circle at 12% 25%, rgba(29, 95, 214, 0.36), transparent 48%),
-        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.16), transparent 42%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 20px),
-        repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 20px);
+        linear-gradient(90deg, rgba(15, 30, 51, 0.92) 0%, rgba(22, 42, 69, 0.84) 55%, rgba(15, 30, 51, 0.92) 100%),
+        url("banner_agustpi_console.jpg");
+      background-size: cover;
+      background-position: center;
       color: var(--white);
       border-radius: 16px;
       border: 1px solid rgba(212, 175, 55, 0.35);
@@ -206,7 +206,7 @@
       padding: 2px 10px;
       border: 1px solid rgba(212, 175, 55, 0.4);
       border-radius: 999px;
-      background: rgba(15, 30, 51, 0.5);
+      background: rgba(15, 30, 51, 0.55);
     }
 
     .salam .arab-inline {
@@ -218,12 +218,6 @@
       font-size: 1.85rem;
       font-weight: 800;
       line-height: 1.15;
-    }
-
-    .hero-banner .tagline {
-      font-size: 0.98rem;
-      color: #E2E8F0;
-      margin-top: 2px;
     }
 
     .hero-banner .dev-credit {
@@ -251,8 +245,8 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: #E2E8F0;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 2px 9px;
       border-radius: 999px;
     }
@@ -284,7 +278,7 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(15, 30, 51, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.42);
       color: var(--white);
     }
@@ -312,7 +306,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 20px;
     }
 
@@ -325,7 +319,6 @@
       box-shadow: 0 2px 10px rgba(22, 42, 69, 0.05);
       display: flex;
       flex-direction: column;
-      cursor: pointer;
       transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
     }
 
@@ -335,48 +328,73 @@
       border-top-color: var(--gold);
     }
 
-    .card-thumb {
+    /* 2 Kotak Gambar per Aplikasi */
+    .card-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px 8px 0;
+      background: #EDF2F8;
+    }
+
+    .shot-box {
       position: relative;
-      height: 150px;
+      height: 152px;
+      border-radius: 8px;
       background: linear-gradient(135deg, var(--navy) 0%, #24477A 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
     }
 
-    .card-thumb img {
+    .shot-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
+    .shot-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(15, 30, 51, 0.78);
+      color: #FDE68A;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
     .thumb-placeholder {
       text-align: center;
       color: var(--white);
-      padding: 14px;
+      padding: 10px;
     }
 
     .thumb-placeholder .arab-mini {
       font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 1.65rem;
+      font-size: 1.35rem;
       color: #FDE68A;
-      line-height: 1.25;
+      line-height: 1.2;
       display: block;
     }
 
     .thumb-placeholder .code-label {
-      font-size: 0.74rem;
-      letter-spacing: 0.8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      opacity: 0.85;
-      margin-top: 4px;
+      opacity: 0.9;
+      margin-top: 2px;
       display: block;
     }
 
     .card-body {
-      padding: 18px 20px 20px;
+      padding: 16px 20px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -411,6 +429,11 @@
       font-weight: 700;
       font-size: 0.88rem;
       color: var(--royal);
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
     }
 
     .box {
@@ -469,7 +492,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 30, 51, 0.65);
+      background: rgba(15, 30, 51, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -483,7 +506,7 @@
 
     .modal {
       background: var(--white);
-      max-width: 540px;
+      max-width: 600px;
       width: 100%;
       border-radius: 14px;
       overflow: hidden;
@@ -492,38 +515,37 @@
       border-top: 5px solid var(--gold);
     }
 
-    .modal-banner {
-      height: 165px;
-      background: linear-gradient(135deg, var(--navy) 0%, #24477A 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 10px 0;
+      background: #EDF2F8;
     }
 
-    .modal-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .modal-gallery .shot-box {
+      height: 185px;
+      cursor: default;
     }
 
     .modal-content {
-      padding: 22px 26px 26px;
+      padding: 20px 26px 26px;
     }
 
     .modal-close {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      right: 14px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(15, 30, 51, 0.72);
+      background: rgba(15, 30, 51, 0.78);
       border: none;
       font-size: 1.35rem;
       cursor: pointer;
       color: var(--white);
       line-height: 1;
+      z-index: 2;
     }
 
     .modal h3 {
@@ -588,6 +610,7 @@
     @media (max-width: 640px) {
       nav a { margin-left: 11px; font-size: 0.84rem; }
       .topbar-inner { justify-content: center; text-align: center; }
+      .modal-gallery { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -667,93 +690,9 @@
   <main class="container">
     <section id="aplikasi">
       <h2 class="section-title">Aplikasi, Tema &amp; Utilitas</h2>
-      <p class="section-subtitle">Klik salah satu kartu untuk melihat detail fitur, tangkapan layar, dan akses pengujian.</p>
+      <p class="section-subtitle">Tiap aplikasi memiliki 2 slot gambar. Klik gambar untuk memperbesar atau klik detail untuk info fitur.</p>
 
-      <div class="grid">
-        <div class="card" onclick="bukaModal('kbihu')">
-          <div class="card-thumb">
-            <img src="app_kbihu.png" alt="Aplikasi KBIHU Subulussalam" onerror="handleThumbError(this, 'سبل السلام', 'KBIHU SUBULUSSALAM')" />
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="badge">Android App &bull; Manasik</span>
-              <h3>Aplikasi KBIHU Subulussalam</h3>
-              <p>Pendamping digital jamaah untuk panduan manasik, jadwal bimbingan, informasi kelompok, dan materi koordinasi.</p>
-            </div>
-            <span class="card-link">Lihat Detail &amp; Preview &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" onclick="bukaModal('quran')">
-          <div class="card-thumb">
-            <img src="app_quran_tajwid.png" alt="Quran Tajwid" onerror="handleThumbError(this, 'تجويد القرآن', 'QURAN TAJWID')" />
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="badge">Android App &bull; Tilawah</span>
-              <h3>Quran Tajwid</h3>
-              <p>Aplikasi belajar dan murojaah bacaan Al-Quran dengan panduan hukum tajwid agar lebih mudah dipahami sehari-hari.</p>
-            </div>
-            <span class="card-link">Lihat Detail &amp; Preview &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" onclick="bukaModal('assofwah')">
-          <div class="card-thumb">
-            <img src="app_assofwah_travel.png" alt="Assofwah Travel" onerror="handleThumbError(this, 'الصفوة', 'ASSOFWAH TRAVEL')" />
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="badge">Android App &bull; Perjalanan</span>
-              <h3>Assofwah Travel</h3>
-              <p>Portal informasi paket perjalanan ibadah, perlengkapan jamaah, dan pembaruan jadwal keberangkatan secara praktis.</p>
-            </div>
-            <span class="card-link">Lihat Detail &amp; Preview &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" onclick="bukaModal('ampera')">
-          <div class="card-thumb">
-            <img src="app_ampera_theme.png" alt="Theme Android Bridge Ampera" onerror="handleThumbError(this, 'جسر أمبيرا', 'THEME BRIDGE AMPERA')" />
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="badge">Theme Android &bull; Kota</span>
-              <h3>Theme Android Bridge Ampera</h3>
-              <p>Tema antarmuka Android bernuansa ikonik Jembatan Ampera Palembang dengan palet warna tegas dan tata letak responsif.</p>
-            </div>
-            <span class="card-link">Lihat Detail &amp; Preview &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" onclick="bukaModal('poster')">
-          <div class="card-thumb">
-            <img src="app_poster_python.png" alt="Generator Undangan dan Poster" onerror="handleThumbError(this, 'أتمتة بايثون', 'POSTER GENERATOR')" />
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="badge">Otomatisasi Python</span>
-              <h3>Generator Undangan &amp; Poster</h3>
-              <p>Skrip otomatis untuk membuat poster undangan kegiatan secara massal lengkap dengan konversi tanggal Hijriah.</p>
-            </div>
-            <span class="card-link">Lihat Detail &amp; Preview &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" onclick="bukaModal('kalender')">
-          <div class="card-thumb">
-            <img src="app_kalender.png" alt="Template Kalender Otomatis" onerror="handleThumbError(this, 'التقويم', 'CALENDAR BATCH')" />
-          </div>
-          <div class="card-body">
-            <div>
-              <span class="badge">Publikasi &amp; Tools</span>
-              <h3>Template Kalender Otomatis</h3>
-              <p>Alat bantu produksi template kalender 12 bulan dengan koordinat presisi untuk kebutuhan cetak maupun digital.</p>
-            </div>
-            <span class="card-link">Lihat Detail &amp; Preview &rarr;</span>
-          </div>
-        </div>
-      </div>
+      <div class="grid" id="appGrid"></div>
 
       <div class="quote-bar">
         <div class="quote-arab" lang="ar" dir="rtl">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
@@ -801,7 +740,7 @@
   <div class="modal-backdrop" id="modalBackdrop" onclick="tutupModal(event)">
     <div class="modal">
       <button class="modal-close" onclick="tutupModal(null)">&times;</button>
-      <div class="modal-banner" id="modalBanner"></div>
+      <div class="modal-gallery" id="modalGallery"></div>
       <div class="modal-content">
         <span class="badge" id="modalBadge" style="background:#EBF2FE;color:#1D5FD6;padding:4px 10px;border-radius:20px;font-size:0.78rem;font-weight:700;"></span>
         <h3 id="modalTitle"></h3>
@@ -861,36 +800,18 @@
     updateWaktu();
     setInterval(updateWaktu, 1000);
 
-    function handleThumbError(imgEl, arabText, labelText) {
-      imgEl.style.display = 'none';
-      const wrap = document.createElement('div');
-      wrap.className = 'thumb-placeholder';
-      wrap.innerHTML = `<span class="arab-mini" lang="ar" dir="rtl">${arabText}</span><span class="code-label">${labelText}</span>`;
-      imgEl.parentElement.appendChild(wrap);
-    }
-
-    const dataAplikasi = {
-      kbihu: {
-        badge: 'Android App • Manasik',
-        title: 'Aplikasi KBIHU Subulussalam',
-        img: 'app_kbihu.png',
-        arab: 'سبل السلام',
-        label: 'KBIHU SUBULUSSALAM',
-        desc: 'Aplikasi pendamping bimbingan manasik dan koordinasi jamaah untuk mempermudah akses jadwal, panduan ibadah, serta pengumuman resmi.',
-        fitur: [
-          'Ringkasan materi bimbingan & alur kegiatan',
-          'Akses informasi kelompok dan jadwal pertemuan',
-          'Antarmuka ringan untuk perangkat Android'
-        ],
-        subject: 'Info%20Aplikasi%20KBIHU%20Subulussalam'
-      },
-      quran: {
+    // 1 Aplikasi = 2 Gambar (tinggal upload sesuai nama file di array images)
+    const daftarAplikasi = [
+      {
+        key: 'quran',
         badge: 'Android App • Tilawah',
         title: 'Quran Tajwid',
-        img: 'app_quran_tajwid.png',
         arab: 'تجويد القرآن',
-        label: 'QURAN TAJWID',
-        desc: 'Aplikasi utilitas tilawah dan pembelajaran tajwid untuk membantu membaca Al-Quran dengan lebih teliti dalam rutinitas harian.',
+        desc: 'Aplikasi belajar dan murojaah bacaan Al-Quran dengan panduan hukum tajwid agar lebih mudah dipahami sehari-hari.',
+        images: [
+          { src: 'banner_qurantajwid 1024x500.jpg', label: 'Banner 1' },
+          { src: 'mushaf_tajwid_home.jpg', label: 'Screen 2' }
+        ],
         fitur: [
           'Fokus pada keterbacaan teks dan panduan tajwid',
           'Cocok untuk latihan mandiri maupun halaqah',
@@ -898,13 +819,33 @@
         ],
         subject: 'Info%20Aplikasi%20Quran%20Tajwid'
       },
-      assofwah: {
+      {
+        key: 'kbihu',
+        badge: 'Android App • Manasik',
+        title: 'Aplikasi KBIHU Subulussalam',
+        arab: 'سبل السلام',
+        desc: 'Pendamping digital jamaah untuk panduan manasik, jadwal bimbingan, informasi kelompok, dan materi koordinasi.',
+        images: [
+          { src: 'kbihu_1.jpg', label: 'Gambar 1' },
+          { src: 'kbihu_2.jpg', label: 'Gambar 2' }
+        ],
+        fitur: [
+          'Ringkasan materi bimbingan & alur kegiatan',
+          'Akses informasi kelompok dan jadwal pertemuan',
+          'Antarmuka ringan untuk perangkat Android'
+        ],
+        subject: 'Info%20Aplikasi%20KBIHU%20Subulussalam'
+      },
+      {
+        key: 'assofwah',
         badge: 'Android App • Perjalanan',
         title: 'Assofwah Travel',
-        img: 'app_assofwah_travel.png',
         arab: 'الصفوة',
-        label: 'ASSOFWAH TRAVEL',
-        desc: 'Aplikasi informasi layanan perjalanan ibadah untuk membantu jamaah memantau rincian keberangkatan, perlengkapan, dan kontak pendamping.',
+        desc: 'Portal informasi paket perjalanan ibadah, perlengkapan jamaah, dan pembaruan jadwal keberangkatan secara praktis.',
+        images: [
+          { src: 'assofwah_1.jpg', label: 'Gambar 1' },
+          { src: 'assofwah_2.jpg', label: 'Gambar 2' }
+        ],
         fitur: [
           'Informasi jadwal dan alur perjalanan terstruktur',
           'Checklist persiapan perlengkapan jamaah',
@@ -912,13 +853,16 @@
         ],
         subject: 'Info%20Aplikasi%20Assofwah%20Travel'
       },
-      ampera: {
+      {
+        key: 'ampera',
         badge: 'Theme Android • Kota',
         title: 'Theme Android Bridge Ampera',
-        img: 'app_ampera_theme.png',
         arab: 'جسر أمبيرا',
-        label: 'THEME BRIDGE AMPERA',
-        desc: 'Tema visual Android terinspirasi dari Jembatan Ampera Palembang dengan perpaduan warna navy, aksen hangat, dan gaya harian yang bersih.',
+        desc: 'Tema antarmuka Android bernuansa ikonik Jembatan Ampera Palembang dengan palet warna tegas dan tata letak responsif.',
+        images: [
+          { src: 'ampera_senja.jpg', label: 'Gambar 1' },
+          { src: 'ampera_2.jpg', label: 'Gambar 2' }
+        ],
         fitur: [
           'Palet warna konsisten dengan identitas lokal',
           'Penyesuaian ikon dan elemen antarmuka',
@@ -926,13 +870,16 @@
         ],
         subject: 'Info%20Theme%20Android%20Bridge%20Ampera'
       },
-      poster: {
+      {
+        key: 'poster',
         badge: 'Otomatisasi Python',
         title: 'Generator Undangan & Poster',
-        img: 'app_poster_python.png',
         arab: 'أتمتة بايثون',
-        label: 'POSTER GENERATOR',
-        desc: 'Skrip Python untuk menghasilkan poster undangan kegiatan secara massal lengkap dengan konversi tanggal Hijriah.',
+        desc: 'Skrip otomatis untuk membuat poster undangan kegiatan secara massal lengkap dengan konversi tanggal Hijriah.',
+        images: [
+          { src: 'poster_1.jpg', label: 'Gambar 1' },
+          { src: 'poster_2.jpg', label: 'Gambar 2' }
+        ],
         fitur: [
           'Pemrosesan batch dari data terstruktur',
           'Penempatan teks presisi berbasis koordinat',
@@ -940,13 +887,16 @@
         ],
         subject: 'Info%20Generator%20Undangan%20%26%20Poster'
       },
-      kalender: {
+      {
+        key: 'kalender',
         badge: 'Publikasi & Tools',
         title: 'Template Kalender Otomatis',
-        img: 'app_kalender.png',
         arab: 'التقويم',
-        label: 'CALENDAR BATCH',
-        desc: 'Alat bantu otomatisasi pembuatan kalender 12 bulan untuk kebutuhan cetak maupun publikasi digital.',
+        desc: 'Alat bantu produksi template kalender 12 bulan dengan koordinat presisi untuk kebutuhan cetak maupun digital.',
+        images: [
+          { src: 'kalender_1.jpg', label: 'Gambar 1' },
+          { src: 'kalender_2.jpg', label: 'Gambar 2' }
+        ],
         fitur: [
           'Generasi 12 bulan konsisten dalam satu alur',
           'Mendukung penyesuaian sampul dan identitas',
@@ -954,39 +904,136 @@
         ],
         subject: 'Info%20Template%20Kalender%20Otomatis'
       }
-    };
+    ];
 
-    function bukaModal(key) {
-      const item = dataAplikasi[key];
-      if (!item) return;
+    function buatKotakGambar(imgCfg, appTitle, arabFallback, clickable) {
+      const box = document.createElement('div');
+      box.className = 'shot-box';
 
-      const banner = document.getElementById('modalBanner');
-      banner.innerHTML = '';
       const img = document.createElement('img');
-      img.src = item.img;
-      img.alt = item.title;
+      img.src = imgCfg.src;
+      img.alt = `${appTitle} — ${imgCfg.label}`;
       img.onerror = function () {
         this.remove();
-        const fallback = document.createElement('div');
-        fallback.className = 'thumb-placeholder';
-        fallback.innerHTML = `<span class="arab-mini" lang="ar" dir="rtl">${item.arab}</span><span class="code-label">${item.label}</span>`;
-        banner.appendChild(fallback);
+        const fb = document.createElement('div');
+        fb.className = 'thumb-placeholder';
+        fb.innerHTML = `<span class="arab-mini" lang="ar" dir="rtl">${arabFallback}</span><span class="code-label">${imgCfg.label}</span>`;
+        box.appendChild(fb);
       };
-      banner.appendChild(img);
 
-      document.getElementById('modalBadge').textContent = item.badge;
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalDesc').textContent = item.desc;
+      const tag = document.createElement('span');
+      tag.className = 'shot-tag';
+      tag.textContent = imgCfg.label;
+
+      box.appendChild(img);
+      box.appendChild(tag);
+
+      if (clickable) {
+        box.onclick = (e) => {
+          e.stopPropagation();
+          bukaModal(appTitle.__key);
+        };
+      }
+      return box;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('appGrid');
+      grid.innerHTML = '';
+
+      daftarAplikasi.forEach((app) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const gallery = document.createElement('div');
+        gallery.className = 'card-gallery';
+
+        app.images.slice(0, 2).forEach((imgCfg) => {
+          const box = document.createElement('div');
+          box.className = 'shot-box';
+
+          const img = document.createElement('img');
+          img.src = imgCfg.src;
+          img.alt = `${app.title} — ${imgCfg.label}`;
+          img.onerror = function () {
+            this.remove();
+            const fb = document.createElement('div');
+            fb.className = 'thumb-placeholder';
+            fb.innerHTML = `<span class="arab-mini" lang="ar" dir="rtl">${app.arab}</span><span class="code-label">${imgCfg.label}</span>`;
+            box.appendChild(fb);
+          };
+
+          const tag = document.createElement('span');
+          tag.className = 'shot-tag';
+          tag.textContent = imgCfg.label;
+
+          box.appendChild(img);
+          box.appendChild(tag);
+          box.onclick = () => bukaModal(app.key);
+          gallery.appendChild(box);
+        });
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        body.innerHTML = `
+          <div>
+            <span class="badge">${app.badge}</span>
+            <h3>${app.title}</h3>
+            <p>${app.desc}</p>
+          </div>
+          <button type="button" class="card-link" onclick="bukaModal('${app.key}')">Lihat Detail &amp; 2 Gambar &rarr;</button>
+        `;
+
+        card.appendChild(gallery);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    function bukaModal(key) {
+      const app = daftarAplikasi.find((item) => item.key === key);
+      if (!app) return;
+
+      const gallery = document.getElementById('modalGallery');
+      gallery.innerHTML = '';
+
+      app.images.slice(0, 2).forEach((imgCfg) => {
+        const box = document.createElement('div');
+        box.className = 'shot-box';
+
+        const img = document.createElement('img');
+        img.src = imgCfg.src;
+        img.alt = `${app.title} — ${imgCfg.label}`;
+        img.onerror = function () {
+          this.remove();
+          const fb = document.createElement('div');
+          fb.className = 'thumb-placeholder';
+          fb.innerHTML = `<span class="arab-mini" lang="ar" dir="rtl">${app.arab}</span><span class="code-label">${imgCfg.label}</span>`;
+          box.appendChild(fb);
+        };
+
+        const tag = document.createElement('span');
+        tag.className = 'shot-tag';
+        tag.textContent = imgCfg.label;
+
+        box.appendChild(img);
+        box.appendChild(tag);
+        gallery.appendChild(box);
+      });
+
+      document.getElementById('modalBadge').textContent = app.badge;
+      document.getElementById('modalTitle').textContent = app.title;
+      document.getElementById('modalDesc').textContent = app.desc;
 
       const list = document.getElementById('modalList');
       list.innerHTML = '';
-      item.fitur.forEach(f => {
+      app.fitur.forEach((f) => {
         const li = document.createElement('li');
         li.textContent = f;
         list.appendChild(li);
       });
 
-      document.getElementById('modalBtn').href = `mailto:agust.pi@gmail.com?subject=${item.subject}`;
+      document.getElementById('modalBtn').href = `mailto:agust.pi@gmail.com?subject=${app.subject}`;
       document.getElementById('modalBackdrop').classList.add('active');
     }
 
@@ -995,6 +1042,8 @@
         document.getElementById('modalBackdrop').classList.remove('active');
       }
     }
+
+    renderGrid();
   </script>
 </body>
 </html>
