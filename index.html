@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>agustpi — Make Your Life Easier</title>
+  <title>agustpi — Make Your Life Easier | Agust Pranata Ikhwanuddin</title>
   <style>
     :root {
       --navy: #162A45;
+      --navy-dark: #0F1E33;
       --royal: #1D5FD6;
+      --gold: #D4AF37;
       --slate: #3B434B;
       --bg: #F4F7FB;
       --white: #FFFFFF;
@@ -18,6 +20,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -32,6 +38,40 @@
       text-decoration: none;
     }
 
+    /* Top Info Bar: Jam & Tanggal Masehi + Hijriah */
+    .topbar {
+      background: var(--navy-dark);
+      color: #E2E8F0;
+      font-size: 0.85rem;
+      padding: 8px 24px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar .gold {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .clock-pill {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* Header / Navbar */
     header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
@@ -41,19 +81,30 @@
     }
 
     .nav-container {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .brand {
-      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--slate);
+    }
+
+    .brand img.nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
     .brand span {
@@ -65,59 +116,149 @@
       font-weight: 600;
       font-size: 0.95rem;
       color: var(--navy);
+      transition: color 0.2s;
     }
 
     nav a:hover {
       color: var(--royal);
     }
 
+    /* Hero Section dengan Nuansa Geometris Islami */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #234370 100%);
+      background-color: var(--navy);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(29, 95, 214, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.16), transparent 40%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 22px);
       color: var(--white);
       text-align: center;
-      padding: 72px 24px;
+      padding: 64px 24px 72px;
+      position: relative;
     }
 
-    .hero img.logo {
-      width: 120px;
-      height: 120px;
+    .salam {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+      padding: 4px 14px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 999px;
+      background: rgba(15, 30, 51, 0.45);
+    }
+
+    .hero-logo-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 18px;
       border-radius: 50%;
       background: var(--white);
-      padding: 8px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      border: 3px solid rgba(212, 175, 55, 0.65);
+    }
+
+    .hero-logo-wrap img.logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       object-fit: contain;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-fallback {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-fallback span {
+      color: var(--royal);
     }
 
     .hero h1 {
       font-size: 2.5rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero p.tagline {
-      font-size: 1.2rem;
-      opacity: 0.9;
-      margin-bottom: 28px;
-      letter-spacing: 0.5px;
+      font-size: 1.15rem;
+      opacity: 0.94;
+      margin-bottom: 8px;
+    }
+
+    .hero p.dev-credit {
+      font-size: 0.92rem;
+      color: #FDE68A;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero p.sub-islamic {
+      max-width: 640px;
+      margin: 0 auto 22px;
+      font-size: 0.95rem;
+      color: #CBD5E1;
+    }
+
+    .stack-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .stack-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .btn {
       display: inline-block;
       background: var(--royal);
       color: var(--white);
-      padding: 12px 28px;
+      padding: 12px 26px;
       border-radius: 8px;
       font-weight: 600;
-      transition: opacity 0.2s;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
     }
 
     .btn:hover {
-      opacity: 0.9;
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: var(--white);
+    }
+
+    /* Main Content */
     .container {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 56px 24px;
     }
@@ -144,19 +285,28 @@
     .card {
       background: var(--white);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--royal);
       border-radius: 12px;
       padding: 24px;
-      box-shadow: 0 2px 8px rgba(22, 42, 69, 0.04);
+      box-shadow: 0 2px 10px rgba(22, 42, 69, 0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(22, 42, 69, 0.09);
+      border-top-color: var(--gold);
     }
 
     .card .badge {
       display: inline-block;
       background: #EBF2FE;
       color: var(--royal);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 20px;
@@ -171,14 +321,18 @@
     }
 
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--slate);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .card-link {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
+      color: var(--royal);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .box {
@@ -200,101 +354,370 @@
       font-size: 0.95rem;
     }
 
+    /* Quote Bar */
+    .quote-bar {
+      margin-top: 44px;
+      background: linear-gradient(135deg, #EEF4FC 0%, #FDFBF3 100%);
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-align: center;
+      color: var(--navy);
+      font-style: italic;
+    }
+
+    .quote-bar span {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    /* Modal Detail Aplikasi */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 51, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+      border-top: 5px solid var(--gold);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--slate);
+    }
+
+    .modal h3 {
+      margin: 8px 0 10px;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+
+    .modal p {
+      color: var(--slate);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .modal ul {
+      margin: 0 0 20px 18px;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .modal ul li {
+      margin-bottom: 6px;
+    }
+
     footer {
       background: var(--navy);
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       text-align: center;
       padding: 24px;
       font-size: 0.9rem;
-      margin-top: 40px;
+      margin-top: 48px;
+      border-top: 3px solid var(--gold);
     }
 
     footer a {
       color: #93C5FD;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .hero h1 { font-size: 2rem; }
       nav a { margin-left: 12px; font-size: 0.85rem; }
+      .topbar-inner { justify-content: center; text-align: center; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Bar: Jam & Tanggal Masehi + Hijriah Real-time -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span id="tgl-masehi">Memuat tanggal...</span>
+        &nbsp;&bull;&nbsp;
+        <span class="gold" id="tgl-hijriah">Memuat Hijriah...</span>
+      </div>
+      <div class="clock-pill" id="jam-live">--:--:-- WIB</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
   <header>
     <div class="nav-container">
-      <div class="brand">agust<span>pi</span></div>
+      <a href="#" class="brand">
+        <img src="logo_agustpi.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'" />
+        <div>agust<span>pi</span></div>
+      </a>
       <nav>
         <a href="#aplikasi">Aplikasi</a>
+        <a href="#tentang">Developer</a>
         <a href="#privasi">Kebijakan Privasi</a>
         <a href="#kontak">Kontak</a>
       </nav>
     </div>
   </header>
 
+  <!-- Hero Section -->
   <section class="hero">
-    <img src="logo_agustpi.png" alt="Logo agustpi" class="logo" />
+    <div class="salam">&#10022; Assalamu'alaikum &amp; Selamat Datang</div>
+    <div class="hero-logo-wrap">
+      <img
+        src="logo_agustpi.png"
+        alt="Logo agustpi"
+        class="logo"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+      />
+      <div id="logo-fallback" class="logo-fallback" style="display:none;">a<span>pi</span></div>
+    </div>
     <h1>agustpi</h1>
     <p class="tagline">Make Your Life Easier</p>
-    <a href="#aplikasi" class="btn">Lihat Daftar Aplikasi</a>
+    <p class="dev-credit">Dikembangkan oleh Agust Pranata Ikhwanuddin</p>
+    <p class="sub-islamic">
+      Menghadirkan aplikasi Islami, utilitas harian, dan skrip otomatisasi yang praktis untuk mendukung ibadah, koordinasi kegiatan, serta aktivitas sehari-hari.
+    </p>
+    <div class="stack-pills">
+      <span class="stack-pill">Android / Kotlin</span>
+      <span class="stack-pill">Python Automation</span>
+      <span class="stack-pill">Islamic Utilities</span>
+      <span class="stack-pill">Ad-Free</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#aplikasi" class="btn">Jelajahi Aplikasi</a>
+      <a href="#kontak" class="btn btn-outline">Hubungi Developer</a>
+    </div>
   </section>
 
+  <!-- Main Content -->
   <main class="container">
     <section id="aplikasi">
       <h2 class="section-title">Aplikasi &amp; Utilitas</h2>
-      <p class="section-subtitle">Kumpulan aplikasi Android dan skrip otomatisasi untuk mempermudah aktivitas sehari-hari.</p>
+      <p class="section-subtitle">Klik salah satu kartu di bawah untuk melihat detail fitur dan akses aplikasi.</p>
 
       <div class="grid">
-        <div class="card">
+        <div class="card" onclick="bukaModal('android')">
           <div>
-            <span class="badge">Android App</span>
+            <span class="badge">Android App &bull; Islami</span>
             <h3>Aplikasi Android agustpi</h3>
-            <p>Aplikasi utilitas mobile untuk membantu akses informasi, unduhan materi, dan manajemen kebutuhan secara praktis di perangkat Android.</p>
+            <p>Aplikasi utilitas mobile bernuansa Islami untuk akses materi, unduhan panduan, dan kebutuhan aktivitas harian secara praktis.</p>
           </div>
-          <a href="#kontak" class="card-link">Info &amp; Akses Uji Coba &rarr;</a>
+          <span class="card-link">Lihat Detail &amp; Akses &rarr;</span>
         </div>
 
-        <div class="card">
+        <div class="card" onclick="bukaModal('poster')">
           <div>
             <span class="badge">Otomatisasi Python</span>
             <h3>Generator Undangan &amp; Poster</h3>
-            <p>Skrip otomatis berbasis Python untuk membuat ratusan poster undangan kegiatan secara massal lengkap dengan konversi tanggal Hijriah.</p>
+            <p>Skrip otomatis untuk membuat poster undangan kegiatan/manasik secara massal lengkap dengan konversi tanggal Hijriah.</p>
           </div>
-          <a href="#kontak" class="card-link">Pelajari Selengkapnya &rarr;</a>
+          <span class="card-link">Lihat Detail &amp; Fitur &rarr;</span>
         </div>
 
-        <div class="card">
+        <div class="card" onclick="bukaModal('kalender')">
           <div>
             <span class="badge">Publikasi &amp; Tools</span>
             <h3>Template Kalender Otomatis</h3>
             <p>Alat bantu produksi template kalender 12 bulan dengan tata letak presisi untuk kebutuhan cetak maupun distribusi digital.</p>
           </div>
-          <a href="#kontak" class="card-link">Hubungi Developer &rarr;</a>
+          <span class="card-link">Lihat Detail &amp; Info &rarr;</span>
         </div>
+      </div>
+
+      <div class="quote-bar">
+        "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."
+        <span>— Inspirasi Pengembangan agustpi</span>
       </div>
     </section>
 
-    <section id="privasi" style="margin-top: 56px;">
+    <!-- Tentang Developer -->
+    <section id="tentang" style="margin-top: 56px;">
+      <div class="box">
+        <h3>Tentang Developer</h3>
+        <p><strong>agustpi</strong> adalah nama brand/studio independen yang dikelola oleh <strong>Agust Pranata Ikhwanuddin</strong>. Fokus pengembangannya berada pada aplikasi Android utilitas Islami, otomatisasi alur kerja berbasis Python, serta alat bantu publikasi untuk kebutuhan komunitas.</p>
+        <p>Pemisahan identitas ini menjaga konsistensi nama produk di Google Play dan repositori sambil tetap mencantumkan penanggung jawab pengembangan secara transparan.</p>
+      </div>
+    </section>
+
+    <!-- Kebijakan Privasi -->
+    <section id="privasi" style="margin-top: 32px;">
       <div class="box">
         <h3>Kebijakan Privasi (Privacy Policy)</h3>
-        <p><strong>agustpi</strong> berkomitmen untuk menjaga privasi pengguna. Aplikasi yang kami kembangkan tidak mengumpulkan, menjual, atau membagikan data pribadi pengguna kepada pihak ketiga tanpa persetujuan pengguna.</p>
+        <p><strong>agustpi</strong> (dikelola oleh <strong>Agust Pranata Ikhwanuddin</strong>) berkomitmen untuk menjaga privasi pengguna. Aplikasi yang kami kembangkan tidak mengumpulkan, menjual, atau membagikan data pribadi pengguna kepada pihak ketiga tanpa persetujuan pengguna.</p>
         <p>Data yang digunakan di dalam aplikasi (seperti penyimpanan lokal atau akses internet untuk mengunduh materi) hanya dipakai untuk menjalankan fungsi utama aplikasi sebagaimana mestinya.</p>
         <p>Jika Anda memiliki pertanyaan terkait kebijakan privasi ini, silakan hubungi kami melalui email di bawah.</p>
       </div>
     </section>
 
+    <!-- Kontak -->
     <section id="kontak" style="margin-top: 32px;">
       <div class="box" style="text-align: center;">
         <h3>Hubungi Developer</h3>
-        <p>Ada pertanyaan, masukan, atau ingin mencoba aplikasi dari <strong>agustpi</strong>?</p>
-        <p><strong>Email:</strong> <a href="mailto:agust.pi@gmail.com">agust.pi@gmail.com</a></p>
+        <p>Ada pertanyaan, masukan, kolaborasi teknis, atau ingin mencoba aplikasi dari <strong>agustpi</strong>?</p>
+        <p style="margin-bottom: 18px;"><strong>Email:</strong> <a href="mailto:agust.pi@gmail.com">agust.pi@gmail.com</a></p>
+        <a href="mailto:agust.pi@gmail.com?subject=Halo%20agustpi" class="btn">Kirim Email Sekarang</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 agustpi &mdash; Make Your Life Easier. All rights reserved.</p>
+    <p>&copy; 2026 agustpi &mdash; Make Your Life Easier. Dikembangkan oleh Agust Pranata Ikhwanuddin.</p>
   </footer>
 
+  <!-- Modal Detail -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="tutupModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="tutupModal(null)">&times;</button>
+      <span class="badge" id="modalBadge" style="background:#EBF2FE;color:#1D5FD6;padding:4px 10px;border-radius:20px;font-size:0.78rem;font-weight:700;"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <ul id="modalList"></ul>
+      <a id="modalBtn" href="mailto:agust.pi@gmail.com" class="btn" style="width:100%;text-align:center;">Tanya / Minta Akses via Email</a>
+    </div>
+  </div>
+
+  <script>
+    // 1. Update Jam (WIB) & Tanggal Masehi + Hijriah Real-time
+    function updateWaktu() {
+      const now = new Date();
+
+      const opsiMasehi = {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      };
+      document.getElementById('tgl-masehi').textContent =
+        now.toLocaleDateString('id-ID', opsiMasehi);
+
+      try {
+        const hijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
+          timeZone: 'Asia/Jakarta',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now);
+        document.getElementById('tgl-hijriah').textContent = `${hijri} H`;
+      } catch (e) {
+        try {
+          const hijriFallback = new Intl.DateTimeFormat('id-ID-u-ca-islamic', {
+            timeZone: 'Asia/Jakarta',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+          document.getElementById('tgl-hijriah').textContent = `${hijriFallback} H`;
+        } catch (err) {
+          document.getElementById('tgl-hijriah').textContent = 'Kalender Hijriah';
+        }
+      }
+
+      const jamWib = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now).replace(/\./g, ':');
+      document.getElementById('jam-live').textContent = `${jamWib} WIB`;
+    }
+
+    updateWaktu();
+    setInterval(updateWaktu, 1000);
+
+    // 2. Data Modal Interaktif untuk Kartu Aplikasi
+    const dataAplikasi = {
+      android: {
+        badge: 'Android App • Islami',
+        title: 'Aplikasi Android agustpi',
+        desc: 'Aplikasi mobile yang dirancang untuk mempermudah akses informasi, unduhan materi, dan aktivitas harian bernuansa Islami langsung dari smartphone.',
+        fitur: [
+          'Tampilan bersih, ringan, dan mudah digunakan',
+          'Unduhan materi online dengan indikator progres visual',
+          'Mendukung pengujian internal melalui Google Play Console',
+          'Privasi aman tanpa pengumpulan data pribadi berlebihan'
+        ],
+        subject: 'Akses%20Uji%20Coba%20Aplikasi%20Android%20agustpi'
+      },
+      poster: {
+        badge: 'Otomatisasi Python',
+        title: 'Generator Undangan & Poster',
+        desc: 'Skrip Python yang menghemat waktu dalam membuat ratusan poster undangan kegiatan atau manasik secara konsisten dan cepat.',
+        fitur: [
+          'Input data massal otomatis ke template desain',
+          'Integrasi konversi tanggal Masehi ke Hijriah',
+          'Tata letak teks presisi berbasis koordinat',
+          'Siap dibagikan langsung ke grup WhatsApp atau cetak'
+        ],
+        subject: 'Info%20Generator%20Undangan%20%26%20Poster%20agustpi'
+      },
+      kalender: {
+        badge: 'Publikasi & Tools',
+        title: 'Template Kalender Otomatis',
+        desc: 'Alat bantu otomatisasi pembuatan kalender 12 bulan untuk kebutuhan organisasi, komunitas, maupun distribusi digital.',
+        fitur: [
+          'Produksi batch 12 bulan secara otomatis',
+          'Presisi jarak dan posisi teks di setiap tanggal',
+          'Cocok untuk cetak maupun publikasi digital',
+          'Mudah disesuaikan dengan identitas brand'
+        ],
+        subject: 'Info%20Template%20Kalender%20Otomatis%20agustpi'
+      }
+    };
+
+    function bukaModal(key) {
+      const item = dataAplikasi[key];
+      if (!item) return;
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDesc').textContent = item.desc;
+
+      const list = document.getElementById('modalList');
+      list.innerHTML = '';
+      item.fitur.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        list.appendChild(li);
+      });
+
+      document.getElementById('modalBtn').href = `mailto:agust.pi@gmail.com?subject=${item.subject}`;
+      document.getElementById('modalBackdrop').classList.add('active');
+    }
+
+    function tutupModal(event) {
+      if (!event || event.target.id === 'modalBackdrop') {
+        document.getElementById('modalBackdrop').classList.remove('active');
+      }
+    }
+  </script>
 </body>
 </html>
