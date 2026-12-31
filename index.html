@@ -12,9 +12,6 @@
   <meta property="og:image" content="banner_agustpi.jpeg" />
 
   <link rel="icon" type="image/png" href="gambar/logo_agustpi.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
     @font-face {
@@ -36,7 +33,7 @@
       --bg: #F4F7FB;
       --white: #FFFFFF;
       --border: #E2E8F0;
-      --font-arab: "KFGQPC Uthmanic", "Amiri", "Traditional Arabic", serif;
+      --font-arab: "KFGQPC Uthmanic";
     }
 
     * {
@@ -670,12 +667,7 @@
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <img
-          src="gambar/logo_agustpi.png"
-          alt="Logo agustpi"
-          class="nav-logo"
-          onerror="this.style.display='none'"
-        />
+        <img src="gambar/logo_agustpi.png" alt="Logo agustpi" class="nav-logo" />
         <div>agust<span>pi</span></div>
       </a>
       <nav>
@@ -690,21 +682,11 @@
   <!-- Banner Hero -->
   <div class="banner-wrap">
     <section class="hero-banner">
-      <img
-        src="banner_agustpi.jpeg"
-        alt="Banner agustpi"
-        class="hero-banner-bg"
-        onerror="this.style.display='none'"
-      />
+      <img src="banner_agustpi.jpeg" alt="Banner agustpi" class="hero-banner-bg" />
       <div class="hero-banner-overlay"></div>
 
       <div class="hero-logo-wrap">
-        <img
-          src="gambar/logo_agustpi.png"
-          alt="Logo agustpi"
-          class="logo"
-          onerror="this.style.display='none'"
-        />
+        <img src="gambar/logo_agustpi.png" alt="Logo agustpi" class="logo" />
       </div>
 
       <div>
@@ -974,9 +956,6 @@
           const img = document.createElement('img');
           img.src = imgCfg.src;
           img.alt = `${app.title} — ${imgCfg.label}`;
-          img.onerror = function () {
-            this.src = 'gambar/logo_agustpi.png';
-          };
 
           const tag = document.createElement('span');
           tag.className = 'shot-tag';
@@ -1022,9 +1001,6 @@
         const img = document.createElement('img');
         img.src = imgCfg.src;
         img.alt = `${app.title} — ${imgCfg.label}`;
-        img.onerror = function () {
-          this.src = 'gambar/logo_agustpi.png';
-        };
 
         const tag = document.createElement('span');
         tag.className = 'shot-tag';
