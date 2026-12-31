@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>agustpi — Make Your Life Easier | Agust Pranata Ikhwanuddin</title>
+  <meta name="description" content="Portal aplikasi Islami, TV masjid, otomatisasi Python, dan utilitas harian oleh agustpi (Agust Pranata Ikhwanuddin)." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="agustpi — Make Your Life Easier" />
+  <meta property="og:description" content="Aplikasi Islami, bimbingan & perjalanan ibadah, TV masjid, serta skrip otomatisasi harian tanpa iklan." />
+  <meta property="og:image" content="banner_agustpi.jpeg" />
+
+  <link rel="icon" type="image/png" href="gambar/logo_agustpi.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --navy: #162A45;
@@ -108,6 +117,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
+      background: var(--navy-dark);
     }
 
     .brand span {
@@ -641,7 +651,12 @@
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <img src="gambar/logo_agustpi.png" alt="Logo" class="nav-logo" />
+        <img
+          src="gambar/logo_agustpi.png"
+          alt="Logo agustpi"
+          class="nav-logo"
+          onerror="this.style.display='none'"
+        />
         <div>agust<span>pi</span></div>
       </a>
       <nav>
@@ -656,11 +671,21 @@
   <!-- Banner Hero -->
   <div class="banner-wrap">
     <section class="hero-banner">
-      <img src="banner_agustpi.jpeg" alt="Banner agustpi" class="hero-banner-bg" />
+      <img
+        src="banner_agustpi.jpeg"
+        alt="Banner agustpi"
+        class="hero-banner-bg"
+        onerror="this.style.display='none'"
+      />
       <div class="hero-banner-overlay"></div>
 
       <div class="hero-logo-wrap">
-        <img src="gambar/logo_agustpi.png" alt="Logo agustpi" class="logo" />
+        <img
+          src="gambar/logo_agustpi.png"
+          alt="Logo agustpi"
+          class="logo"
+          onerror="this.style.display='none'"
+        />
       </div>
 
       <div>
@@ -745,7 +770,7 @@
   <!-- Modal Detail -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="tutupModal(event)">
     <div class="modal">
-      <button class="modal-close" onclick="tutupModal(null)">&times;</button>
+      <button type="button" class="modal-close" onclick="tutupModal(null)">&times;</button>
       <div class="modal-gallery" id="modalGallery"></div>
       <div class="modal-content">
         <span class="badge" id="modalBadge" style="background:#EBF2FE;color:#1D5FD6;padding:4px 10px;border-radius:20px;font-size:0.78rem;font-weight:700;"></span>
@@ -772,7 +797,7 @@
         now.toLocaleDateString('id-ID', opsiMasehi);
 
       try {
-        let hijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
+        const hijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
           timeZone: 'Asia/Jakarta',
           day: 'numeric',
           month: 'long',
@@ -781,7 +806,7 @@
         document.getElementById('tgl-hijriah').textContent = `${hijri} H`;
       } catch (e) {
         try {
-          let hijriFallback = new Intl.DateTimeFormat('id-ID-u-ca-islamic', {
+          const hijriFallback = new Intl.DateTimeFormat('id-ID-u-ca-islamic', {
             timeZone: 'Asia/Jakarta',
             day: 'numeric',
             month: 'long',
@@ -806,7 +831,6 @@
     updateWaktu();
     setInterval(updateWaktu, 1000);
 
-    // 1 Aplikasi = 2 Gambar (portrait untuk mayoritas, landscape khusus TV Masjid)
     const daftarAplikasi = [
       {
         key: 'quran',
@@ -931,6 +955,9 @@
           const img = document.createElement('img');
           img.src = imgCfg.src;
           img.alt = `${app.title} — ${imgCfg.label}`;
+          img.onerror = function () {
+            this.src = 'gambar/logo_agustpi.png';
+          };
 
           const tag = document.createElement('span');
           tag.className = 'shot-tag';
@@ -976,6 +1003,9 @@
         const img = document.createElement('img');
         img.src = imgCfg.src;
         img.alt = `${app.title} — ${imgCfg.label}`;
+        img.onerror = function () {
+          this.src = 'gambar/logo_agustpi.png';
+        };
 
         const tag = document.createElement('span');
         tag.className = 'shot-tag';
