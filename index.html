@@ -328,7 +328,7 @@
       border-top-color: var(--gold);
     }
 
-    /* 2 Kotak Gambar Portrait per Aplikasi */
+    /* 2 Kotak Gambar per Aplikasi */
     .card-gallery {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -356,6 +356,21 @@
       height: 100%;
       object-fit: contain;
       display: block;
+    }
+
+    /* Mode Landscape khusus Aplikasi TV Masjid */
+    .card-gallery--landscape,
+    .modal-gallery--landscape {
+      grid-template-columns: 1fr;
+    }
+
+    .card-gallery--landscape .shot-box {
+      aspect-ratio: 16 / 9;
+    }
+
+    .modal-gallery--landscape .shot-box {
+      aspect-ratio: 16 / 9;
+      max-height: 44vh;
     }
 
     .shot-tag {
@@ -671,12 +686,12 @@
         <h1>agustpi <span style="font-size:1rem;font-weight:500;color:#CBD5E1;">&mdash; Make Your Life Easier</span></h1>
         <p class="dev-credit">Dikembangkan oleh Agust Pranata Ikhwanuddin</p>
         <p class="sub-islamic">
-          Aplikasi Islami, bimbingan &amp; perjalanan ibadah, tema Android, serta skrip otomatisasi harian tanpa iklan.
+          Aplikasi Islami, bimbingan &amp; perjalanan ibadah, TV masjid, serta skrip otomatisasi harian tanpa iklan.
         </p>
         <div class="stack-pills">
           <span class="stack-pill">Android / Kotlin</span>
           <span class="stack-pill">Islamic Utilities</span>
-          <span class="stack-pill">Theme &amp; UI</span>
+          <span class="stack-pill">TV Masjid</span>
           <span class="stack-pill">Python Automation</span>
           <span class="stack-pill">Ad-Free</span>
         </div>
@@ -692,7 +707,7 @@
   <!-- Main Content -->
   <main class="container">
     <section id="aplikasi">
-      <h2 class="section-title">Aplikasi, Tema &amp; Utilitas</h2>
+      <h2 class="section-title">Aplikasi, TV Masjid &amp; Utilitas</h2>
       <p class="section-subtitle">Klik gambar untuk memperbesar atau klik detail untuk info fitur.</p>
 
       <div class="grid" id="appGrid"></div>
@@ -708,7 +723,7 @@
     <section id="tentang" style="margin-top: 38px;">
       <div class="box">
         <h3>Tentang Developer</h3>
-        <p><strong>agustpi</strong> adalah nama brand/studio independen yang dikelola oleh <strong>Agust Pranata Ikhwanuddin</strong>. Fokus pengembangannya berada pada aplikasi Android utilitas Islami, tema antarmuka mobile, otomatisasi Python, serta alat bantu publikasi komunitas.</p>
+        <p><strong>agustpi</strong> adalah nama brand/studio independen yang dikelola oleh <strong>Agust Pranata Ikhwanuddin</strong>. Fokus pengembangannya berada pada aplikasi Android utilitas Islami, sistem informasi TV masjid, otomatisasi Python, serta alat bantu publikasi komunitas.</p>
         <p>Pemisahan identitas ini menjaga konsistensi nama produk di Google Play dan repositori sambil tetap mencantumkan penanggung jawab pengembangan secara transparan.</p>
       </div>
     </section>
@@ -803,7 +818,7 @@
     updateWaktu();
     setInterval(updateWaktu, 1000);
 
-    // 1 Aplikasi = 2 Gambar (portrait)
+    // 1 Aplikasi = 2 Gambar (portrait untuk mayoritas, landscape khusus TV Masjid)
     const daftarAplikasi = [
       {
         key: 'quran',
@@ -857,21 +872,22 @@
         subject: 'Info%20Aplikasi%20Assofwah%20Travel'
       },
       {
-        key: 'ampera',
-        badge: 'Theme Android • Kota',
-        title: 'Theme Android Bridge Ampera',
-        arab: 'جسر أمبيرا',
-        desc: 'Tema antarmuka Android bernuansa ikonik Jembatan Ampera Palembang dengan palet warna tegas dan tata letak responsif.',
+        key: 'tv_masjid',
+        badge: 'Android TV • Masjid',
+        title: 'Aplikasi TV Masjid',
+        arab: 'تلفاز المسجد',
+        layout: 'landscape',
+        desc: 'Display jadwal sholat otomatis, hitung mundur iqomah, agenda kajian, laporan kas, serta kontrol jarak jauh via panel admin.',
         images: [
-          { src: 'ampera_senja.jpg', label: 'Gambar 1' },
-          { src: 'ampera_2.jpg', label: 'Gambar 2' }
+          { src: 'aplikasi_masjid.jpg', label: 'Layar TV Masjid' },
+          { src: 'admin_aplikasi_masjid.jpg', label: 'Panel Admin' }
         ],
         fitur: [
-          'Palet warna konsisten dengan identitas lokal',
-          'Penyesuaian ikon dan elemen antarmuka',
-          'Ringan dan nyaman dipakai di layar mobile'
+          'Tampilan landscape penuh untuk TV masjid & mushola',
+          'Pengaturan jeda iqomah, running text, dan slide kegiatan',
+          'Sinkronisasi konten jarak jauh dari panel admin'
         ],
-        subject: 'Info%20Theme%20Android%20Bridge%20Ampera'
+        subject: 'Info%20Aplikasi%20TV%20Masjid'
       },
       {
         key: 'poster',
@@ -918,7 +934,9 @@
         card.className = 'card';
 
         const gallery = document.createElement('div');
-        gallery.className = 'card-gallery';
+        gallery.className = app.layout === 'landscape'
+          ? 'card-gallery card-gallery--landscape'
+          : 'card-gallery';
 
         app.images.slice(0, 2).forEach((imgCfg) => {
           const box = document.createElement('div');
@@ -967,6 +985,9 @@
       if (!app) return;
 
       const gallery = document.getElementById('modalGallery');
+      gallery.className = app.layout === 'landscape'
+        ? 'modal-gallery modal-gallery--landscape'
+        : 'modal-gallery';
       gallery.innerHTML = '';
 
       app.images.slice(0, 2).forEach((imgCfg) => {
